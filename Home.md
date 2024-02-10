@@ -43,3 +43,12 @@ spec:
 
 ### Consumer
 It is truely a regrettful thing that 🔗[Confluent Inc.](https://github.com/confluentinc) still does not have an official package for Kafka Streams for Golang. .NET has like 4 repos with all needed when golang has 58 without even a usable client. Shame. Anyway, gokube did not need Streams per se, rather a simple working client. segmentio/kafka-go is the best of them all, believe me, I've tried. 
+
+## Deployment
+docker-compose is commonly used and frankly the best tring for local development. However the commitment was made to run everything locally in Kubernetes. The cconsequences of that are:
+1. project should be maintanable on all operation systems
+2. project should have relatively low system requerements
+KinD was chosen in light of the first, and the second influences such choises as pucking [MongoDB Community Kubernetes Operator](https://github.com/mongodb/mongodb-kubernetes-operator) over [MongoDB Enterprise Kubernetes Operator](https://github.com/mongodb/mongodb-enterprise-kubernetes), ephemeral storage in Kafka cluster and hard resouces limits for gokube containers
+
+### CI
+KinD can actually work with [private registries](https://kind.sigs.k8s.io/docs/user/private-registries/), but in order to facilitate the initial bootstrap and make use of github actions a release strategy was developed. When a new `release.X.X.X` branch is created, release action publishes a release with a mentioned tag. Then version is picked up by another action which published versioned and latest images for each service in corresponding container repositories on Docker Hub. Those images are used in Kubernetes manifests
