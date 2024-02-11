@@ -53,7 +53,7 @@ It's truly regrettable that 🔗[Confluent Inc.](https://github.com/confluentinc
 KinD was chosen in light of the first, and the second influences such choices as selecting the 🔗[MongoDB Community Kubernetes Operator](https://github.com/mongodb/mongodb-kubernetes-operator) over 🔗[MongoDB Enterprise Kubernetes Operator](https://github.com/mongodb/mongodb-enterprise-kubernetes), ephemeral storage in Kafka cluster and setting hard resource limits for gokube containers
 
 ### CI
-While KinD supports [private registries](https://kind.sigs.k8s.io/docs/user/private-registries/), a release strategy was developed using GitHub Actions.  When a new release.X.X.X branch is created, it triggers a release pipeline that ends up publishing versioned images for each service on Docker Hub. These images are then used in Kubernetes manifests
+While KinD supports 🔗[private registries](https://kind.sigs.k8s.io/docs/user/private-registries/), a release strategy was developed using GitHub Actions.  When a new `release.X.Y.Z` branch is created, it triggers a release pipeline that ends up publishing versioned images for each service on Docker Hub. These images are then used in Kubernetes manifests
 
 ### Infrastructure
 KinD stands out for its support of multi-node setups, a feature absent in minikube. This capability allows for experimentation with node selection in the local environment
