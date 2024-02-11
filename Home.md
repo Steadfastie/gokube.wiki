@@ -1,13 +1,13 @@
-The motivation behind this project was to get acquinted with Go development and gain experience with Kubernetes. The idea was to create a few service which would communicate in different manner and deploy them to local development environment. All that done with production grade approach in mind.
+The main objective of this project was to become acquainted with Go development and Kubernetes. The idea was to build several services that communicate asynchronously and deploy them to a local development environment. Throughout the project, the emphasis was on following best practices for production-grade applications
 
-Two things influenced choice of the dependencies:
-1. Things should be as simple as possible
-2. They should be relatively quick to mount
+The choice of dependencies was influenced by two factors:
+1. It was preferred that things be as straightforward as possible
+2. Dependencies should be relatively quick to set up
 
-Of course it is not the best of all approach, but as a .NET developer myself I was lenient to use things like 🔗[MediatR](https://github.com/mehdihadeli/Go-MediatR) which are not very popular in Golang. Yet the decision was made to avoid using common for another platform tools in order to better understand a world of Go
+Despite being a .NET developer, I opted to avoid using tools common to another platform, such as 🔗[MediatR](https://github.com/mehdihadeli/Go-MediatR), in order to gain a deeper understanding of the Go ecosystem
 
 ## Business idea
-The gokube project turned out to be a really complicated counter. That's it. Users create a counter, can look it up by id and update it. As trick was to implement it in a very special manner, the business part of it all ought to stay simplistic
+The gokube project ended up being a rather intricate counter application. Essentially, users are able to create a counter, retrieve it by its ID, and update it. The challenge lay in implementing it in a unique manner, while keeping the business logic straightforward and simplistic
 
 ## Services
 - [API](#api) would recieve requests from outside
@@ -15,8 +15,9 @@ The gokube project turned out to be a really complicated counter. That's it. Use
 - [Consumer](#consumer) saves those messages a logs in a separate mongo collection
 
 ### API
- API project uses 🔗[Gin Web Framework](https://gin-gonic.com/) at its core. As a swagger package 🔗[swaggo/swag](https://github.com/swaggo/swag) was used for its simplicity. 
-As such choices allowed for quick bootstrap and OAuth authenticatio, anote here should be made of limitations. First of all, gin by itself poorly supports api versioning. Path api versioning is described 🔗[here](https://github.com/swaggo/gin-swagger/tree/master/example/multiple). The better in my opinion headers approach is sampled [here](https://github.com/xfstart07/gin-api-example). However it solved only the code part and swaggo/swag still can't produce api client from swagger.doc. If that was the gole, a project like [go-swagger](https://github.com/go-swagger/go-swagger) would be the choice.
+The API project relies on the 🔗[Gin Web Framework](https://gin-gonic.com/), coupled with the 🔗[swaggo/swag](https://github.com/swaggo/swag) package for its simplicity, enabling swift bootstrap and OAuth authentication. However, it's important to acknowledge their limitations.
+
+Gin has limited support for API versioning. While path-based API versioning is detailed 🔗[here](https://github.com/swaggo/gin-swagger/tree/master/example/multiple), a header-based approach, typically preferred, is better demonstrated 🔗[here](https://github.com/xfstart07/gin-api-example). Regretfully the latter solution focuses solely on code. For generating an API client from swagger.doc, a tool like 🔗[go-swagger](https://github.com/go-swagger/go-swagger) would be the more suitable option
 
 ### Outbox
 It's hard to find a place which explains the pattern better than 🔗[here](https://microservices.io/patterns/data/transactional-outbox.html). The inticacy is that there are actaully 2 designs by which such a pattern could be implememnted.
