@@ -10,9 +10,12 @@ Despite being a .NET developer, I opted to avoid using tools common to another p
 The gokube project ended up being a rather intricate counter application. Essentially, users are able to create a counter, retrieve it by its ID, and update it. The challenge lay in implementing it in a unique manner, while keeping the business logic straightforward and simplistic
 
 ## Services
-- [API](#api) would recieve requests from outside
-- [Outbox](#outbox) would send messages via message broker such as Kafka
-- [Consumer](#consumer) saves those messages a logs in a separate mongo collection
+
+:anchor: [API](#api) would recieve requests from outside
+
+:anchor: [Outbox](#outbox) would send messages via message broker such as Kafka
+
+:anchor: [Consumer](#consumer) saves those messages as logs in a separate mongo collection
 
 ### API
 The API project relies on the 🔗[Gin Web Framework](https://gin-gonic.com/), coupled with the 🔗[swaggo/swag](https://github.com/swaggo/swag) package for its simplicity, enabling swift bootstrap and OAuth authentication. However, it's important to acknowledge their limitations.
